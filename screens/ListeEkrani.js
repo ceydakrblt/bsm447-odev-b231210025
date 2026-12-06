@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { View, Text, Image, FlatList, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Image, FlatList, Pressable, TextInput, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
  
 const API_ADRESI = 'https://api.tvmaze.com/search/shows?q=space';
  
 export default function ListeEkrani({ navigation }) {
   const [diziler, setDiziler] = useState([]);
+  const [arama, setArama] = useState('');
  
   useEffect(() => {
     fetch(API_ADRESI)
@@ -16,9 +17,20 @@ export default function ListeEkrani({ navigation }) {
       });
   }, []);
  
+  const filtrelenmis = diziler.filter((dizi) =>
+    dizi.name.toLowerCase().includes(arama.toLowerCase())
+  );
+ 
   return (
-    <FlatList
-      data={diziler}
+    <View style={styles.kap}>
+      <TextInput
+        style={styles.aramaKutusu}
+        placeholder="Dizi ara..."
+        value={arama}
+        onChangeText={setArama}
+      />
+      <FlatList
+      data={filtrelenmis}
       keyExtractor={(dizi) => String(dizi.id)}
       renderItem={({ item }) => (
         <Pressable
@@ -40,11 +52,21 @@ export default function ListeEkrani({ navigation }) {
           </View>
         </Pressable>
       )}
-    />
+      />
+    </View>
   );
 }
  
 const styles = StyleSheet.create({
+  kap: { flex: 1 },
+  aramaKutusu: {
+    margin: 12,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    fontSize: 16,
+  },
   satir: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -58,4 +80,5 @@ const styles = StyleSheet.create({
   ad: { fontSize: 16, fontWeight: 'bold' },
   tarih: { fontSize: 13, color: 'gray', marginTop: 4 },
 });
+ 
  
