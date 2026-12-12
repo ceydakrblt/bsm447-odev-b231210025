@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, Text, Image, FlatList, Pressable, TextInput, StyleSheet } from 'react-native';
+import { View, Text, Image, FlatList, Pressable, TextInput, ActivityIndicator, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
  
 const API_ADRESI = 'https://api.tvmaze.com/search/shows?q=space';
@@ -7,15 +7,59 @@ const API_ADRESI = 'https://api.tvmaze.com/search/shows?q=space';
 export default function ListeEkrani({ navigation }) {
   const [diziler, setDiziler] = useState([]);
   const [arama, setArama] = useState('');
+  const [yukleniyor, setYukleniyor] = useState(true);
+  const [hata, setHata] = useState(false);
  
-  useEffect(() => {
+  function getir() {
     fetch(API_ADRESI)
-      .then((cevap) => cevap.json())
+      .then((cevap) => {
+        if (!cevap.ok) {
+          throw new Error('Sunucu hatası');
+        }
+        return cevap.json();
+      })
       .then((veri) => {
         const liste = veri.map((oge) => oge.show);
         setDiziler(liste);
+        setYukleniyor(false);
+      })
+      .catch(() => {
+        setHata(true);
+        setYukleniyor(false);
       });
+  }
+ 
+  // "Tekrar dene" düğmesi: durumu sıfırlayıp veriyi yeniden ister
+  function veriyiGetir() {
+    setYukleniyor(true);
+    setHata(false);
+    getir();
+  }
+ 
+  useEffect(() => {
+    getir();
   }, []);
+ 
+  if (yukleniyor) {
+    return (
+      <View style={styles.orta}>
+        <ActivityIndicator size="large" color="#2f80ed" />
+        <Text style={styles.durumYazi}>Yükleniyor…</Text>
+      </View>
+    );
+  }
+ 
+  if (hata) {
+    return (
+      <View style={styles.orta}>
+        <Ionicons name="cloud-offline-outline" size={48} color="#999" />
+        <Text style={styles.durumYazi}>Bağlantı yok</Text>
+        <Pressable style={styles.dugme} onPress={veriyiGetir}>
+          <Text style={styles.dugmeYazi}>Tekrar dene</Text>
+        </Pressable>
+      </View>
+    );
+  }
  
   const filtrelenmis = diziler.filter((dizi) =>
     dizi.name.toLowerCase().includes(arama.toLowerCase())
@@ -59,6 +103,10 @@ export default function ListeEkrani({ navigation }) {
  
 const styles = StyleSheet.create({
   kap: { flex: 1 },
+  orta: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 },
+  durumYazi: { fontSize: 16, color: '#555' },
+  dugme: { backgroundColor: '#2f80ed', paddingVertical: 8, paddingHorizontal: 16, borderRadius: 8 },
+  dugmeYazi: { color: 'white', fontWeight: 'bold' },
   aramaKutusu: {
     margin: 12,
     padding: 10,
