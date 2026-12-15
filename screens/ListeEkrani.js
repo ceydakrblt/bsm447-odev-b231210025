@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { View, Text, Image, FlatList, Pressable, TextInput, ActivityIndicator, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { RENK } from '../renkler';
  
 const API_ADRESI = 'https://api.tvmaze.com/search/shows?q=space';
  
@@ -43,7 +44,7 @@ export default function ListeEkrani({ navigation }) {
   if (yukleniyor) {
     return (
       <View style={styles.orta}>
-        <ActivityIndicator size="large" color="#2f80ed" />
+        <ActivityIndicator size="large" color={RENK.lacivert} />
         <Text style={styles.durumYazi}>Yükleniyor…</Text>
       </View>
     );
@@ -102,31 +103,39 @@ export default function ListeEkrani({ navigation }) {
 }
  
 const styles = StyleSheet.create({
-  kap: { flex: 1 },
+  kap: { flex: 1, backgroundColor: RENK.arkaPlan },
   orta: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 },
   durumYazi: { fontSize: 16, color: '#555' },
-  dugme: { backgroundColor: '#2f80ed', paddingVertical: 8, paddingHorizontal: 16, borderRadius: 8 },
+  dugme: { backgroundColor: RENK.lacivert, paddingVertical: 8, paddingHorizontal: 16, borderRadius: 8 },
   dugmeYazi: { color: 'white', fontWeight: 'bold' },
   aramaKutusu: {
     margin: 12,
     padding: 10,
+    backgroundColor: RENK.kart,
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+    borderColor: RENK.yerTutucu,
+    borderRadius: 10,
     fontSize: 16,
   },
   satir: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#ddd',
+    padding: 10,
+    marginHorizontal: 12,
+    marginBottom: 10,
+    backgroundColor: RENK.kart,
+    borderRadius: 12,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
   },
-  poster: { width: 60, height: 85, borderRadius: 4 },
-  yerTutucu: { backgroundColor: '#eee', justifyContent: 'center', alignItems: 'center' },
+  poster: { width: 60, height: 85, borderRadius: 8 },
+  yerTutucu: { backgroundColor: RENK.yerTutucu, justifyContent: 'center', alignItems: 'center' },
   bilgi: { flex: 1, marginLeft: 12 },
-  ad: { fontSize: 16, fontWeight: 'bold' },
-  tarih: { fontSize: 13, color: 'gray', marginTop: 4 },
+  ad: { fontSize: 16, fontWeight: 'bold', color: RENK.yazi },
+  tarih: { fontSize: 13, color: RENK.griYazi, marginTop: 4 },
 });
  
  

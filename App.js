@@ -2,6 +2,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { RENK } from './renkler';
 
 import ListeEkrani from './screens/ListeEkrani';
 import DetayEkrani from './screens/DetayEkrani';
@@ -10,9 +11,21 @@ import KaydedilenlerEkrani from './screens/KaydedilenlerEkrani';
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
+// Üst başlık için ortak görünüm
+const baslikStili = {
+  headerStyle: { backgroundColor: RENK.lacivert },
+  headerTintColor: 'white',
+};
+
 function Sekmeler() {
   return (
-    <Tab.Navigator>
+    <Tab.Navigator
+      screenOptions={{
+        ...baslikStili,
+        tabBarActiveTintColor: RENK.lacivert,
+        tabBarInactiveTintColor: RENK.griYazi,
+      }}
+    >
       <Tab.Screen
         name="Liste"
         component={ListeEkrani}
@@ -40,13 +53,17 @@ function Sekmeler() {
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
+      <Stack.Navigator screenOptions={baslikStili}>
         <Stack.Screen
           name="Sekmeler"
           component={Sekmeler}
           options={{ headerShown: false }}
         />
-        <Stack.Screen name="Detay" component={DetayEkrani} />
+        <Stack.Screen
+          name="Detay"
+          component={DetayEkrani}
+          options={({ route }) => ({ title: route.params.dizi.name })}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
