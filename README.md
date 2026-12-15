@@ -27,7 +27,7 @@ Navigasyon: React Navigation – Bottom Tab (Diziler, Kaydedilenler) + Native St
 
 ## Bağlantılar
 
-- **APK:** APK_BAGLANTISI
+- **APK (Android):** https://expo.dev/artifacts/eas/uMHieUC4o3PYvZbrrVVZD7Nrqdh5NSh5HA72-C6VOEM.apk
 - **Ekran kaydı (en fazla 1 dk):** VIDEO_BAGLANTISI
 
 ## Çalıştırma
