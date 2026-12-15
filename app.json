@@ -36,6 +36,12 @@
     ],
     "experiments": {
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "03bbd9e2-9774-4577-8ba0-5452fa22051b"
+      }
+    },
+    "owner": "ceydakrblt"
   }
 }
