@@ -62,7 +62,7 @@ export default function App() {
         <Stack.Screen
           name="Detay"
           component={DetayEkrani}
-          options={({ route }) => ({ title: route.params.dizi.name })}
+          options={({ route }) => ({ title: route.params.dizi.name, headerBackTitle: 'Geri' })}
         />
       </Stack.Navigator>
     </NavigationContainer>
