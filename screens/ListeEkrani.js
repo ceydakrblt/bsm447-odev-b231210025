@@ -79,7 +79,7 @@ export default function ListeEkrani({ navigation }) {
       renderItem={({ item }) => (
         <Pressable
           style={styles.satir}
-          onPress={() => navigation.navigate('Detay', { id: item.id, ad: item.name })}
+          onPress={() => navigation.navigate('Detay', { dizi: item })}
         >
           {item.image ? (
             <Image source={{ uri: item.image.medium }} style={styles.poster} />

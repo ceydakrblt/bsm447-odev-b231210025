@@ -11,7 +11,9 @@ export default function KaydedilenlerEkrani({ navigation }) {
 
   async function kayitlariYukle() {
     const metin = await AsyncStorage.getItem(ANAHTAR);
-    setKayitlar(metin ? JSON.parse(metin) : []);
+    // Eski biçimdeki (yalnızca id/ad içeren) kayıtları atla
+    const liste = metin ? JSON.parse(metin) : [];
+    setKayitlar(liste.filter((k) => k.name));
   }
 
   useFocusEffect(
@@ -36,16 +38,16 @@ export default function KaydedilenlerEkrani({ navigation }) {
       renderItem={({ item }) => (
         <Pressable
           style={styles.satir}
-          onPress={() => navigation.navigate('Detay', { id: item.id, ad: item.ad })}
+          onPress={() => navigation.navigate('Detay', { dizi: item })}
         >
-          {item.poster ? (
-            <Image source={{ uri: item.poster }} style={styles.poster} />
+          {item.image ? (
+            <Image source={{ uri: item.image.medium }} style={styles.poster} />
           ) : (
             <View style={[styles.poster, styles.yerTutucu]}>
               <Ionicons name="tv-outline" size={28} color="#999" />
             </View>
           )}
-          <Text style={styles.ad}>{item.ad}</Text>
+          <Text style={styles.ad}>{item.name}</Text>
         </Pressable>
       )}
     />
